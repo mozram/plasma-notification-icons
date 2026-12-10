@@ -205,9 +205,12 @@ PlasmoidItem {
                     required property string summary
                     required property int badgeCount
 
+                    Layout.minimumWidth: 22
                     Layout.preferredWidth: 22
+                    Layout.maximumWidth: 22
                     Layout.preferredHeight: 22
                     Layout.alignment: Qt.AlignVCenter
+                    Layout.fillWidth: false
 
                     Rectangle {
                         anchors.fill: parent
