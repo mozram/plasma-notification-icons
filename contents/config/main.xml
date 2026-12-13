@@ -10,5 +10,9 @@
       <label>Icon shown when there are no notifications</label>
       <default>preferences-desktop-notification-bell-symbolic</default>
     </entry>
+    <entry name="hideIdleIcon" type="Bool">
+      <label>Hide the idle icon when there are no notifications</label>
+      <default>false</default>
+    </entry>
   </group>
 </kcfg>

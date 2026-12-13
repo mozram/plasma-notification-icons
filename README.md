@@ -13,7 +13,7 @@ Android and BlackBerry offer a more glanceable approach by showing the app icon 
 ## Features
 
 * **Android-Style Panel Row:** Displays deduplicated application icons for notifications directly on your panel.
-* **Custom Idle Icon:** Choose the panel icon shown when there are no notifications.
+* **Custom Idle Icon:** Choose the panel icon shown when there are no notifications, or hide it completely when idle.
 * **Interactive Popup:** Clicking the icon row opens a fully interactive popup matching native KDE notifications (complete with rich text, action buttons, quick reply, and Do Not Disturb controls).
 * **Quick Dismissal:** Middle-click any panel icon to instantly clear that app's notifications, or click the individual close buttons in the popup.
 * **Useful Tooltip:** Uses Plasma's widget tooltip to show the hovered app name and notification count, with no generic tooltip when no app icon is hovered.

@@ -12,6 +12,7 @@ KCM.SimpleKCM {
 
     readonly property string defaultIdleIcon: "preferences-desktop-notification-bell-symbolic"
     property string cfg_idleIcon: Plasmoid.configuration.idleIcon
+    property bool cfg_hideIdleIcon: Plasmoid.configuration.hideIdleIcon
 
     KIconThemes.IconDialog {
         id: iconDialog
@@ -19,10 +20,17 @@ KCM.SimpleKCM {
     }
 
     Kirigami.FormLayout {
+        PlasmaComponents.CheckBox {
+            id: hideIdleIconCheckBox
+            Kirigami.FormData.label: i18n("Idle icon")
+            text: i18n("Hide when there are no notifications")
+            checked: configGeneral.cfg_hideIdleIcon
+            onToggled: configGeneral.cfg_hideIdleIcon = checked
+        }
+
         RowLayout {
             spacing: Kirigami.Units.smallSpacing
-
-            Kirigami.FormData.label: i18n("Idle icon")
+            enabled: !configGeneral.cfg_hideIdleIcon
 
             PlasmaComponents.Button {
                 icon.name: configGeneral.cfg_idleIcon || configGeneral.defaultIdleIcon

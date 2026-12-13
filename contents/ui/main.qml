@@ -156,7 +156,9 @@ PlasmoidItem {
     compactRepresentation: MouseArea {
         id: compactRoot
 
-        readonly property real calculatedWidth: Math.max(layoutRow.implicitWidth + 10, 26)
+        readonly property bool isIdleHidden: uniqueAppsModel.count === 0 && Plasmoid.configuration.hideIdleIcon
+        readonly property real calculatedWidth: isIdleHidden ? 0 : Math.max(layoutRow.implicitWidth + 10, 26)
+        visible: !isIdleHidden
         implicitWidth: calculatedWidth
         Layout.minimumWidth: calculatedWidth
         Layout.preferredWidth: calculatedWidth
@@ -187,7 +189,7 @@ PlasmoidItem {
             layoutDirection: compactRoot.isOnRightHalf ? Qt.RightToLeft : Qt.LeftToRight
 
             Kirigami.Icon {
-                visible: uniqueAppsModel.count === 0
+                visible: uniqueAppsModel.count === 0 && !Plasmoid.configuration.hideIdleIcon
                 source: Plasmoid.configuration.idleIcon || "preferences-desktop-notification-bell-symbolic"
                 opacity: compactRoot.containsMouse ? 0.9 : 0.55
                 Layout.preferredWidth: 20
