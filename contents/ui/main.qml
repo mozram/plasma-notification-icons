@@ -71,8 +71,8 @@ PlasmoidItem {
         return desktopEntry || appName || iconName || "";
     }
 
-    function notificationIconSource(applicationIconName, desktopEntry, iconName) {
-        return applicationIconName || desktopEntry || iconName || "preferences-desktop-notification";
+    function notificationIconSource(applicationIconName, iconName) {
+        return applicationIconName || iconName || "preferences-desktop-notification";
     }
 
     function syncUniqueApps() {
@@ -96,7 +96,7 @@ PlasmoidItem {
             let summary = notifModel.data(idx, NotificationManager.Notifications.SummaryRole) || "";
 
             let key = root.notificationGroupKey(desktopEntry, appName, applicationIconName || iconName);
-            let resolvedIcon = root.notificationIconSource(applicationIconName, desktopEntry, iconName);
+            let resolvedIcon = root.notificationIconSource(applicationIconName, iconName);
 
             if (!groups[key]) {
                 groups[key] = {
@@ -249,11 +249,13 @@ PlasmoidItem {
 
                         PlasmaComponents.Label {
                             id: badgeLabel
-                            anchors.centerIn: parent
+                            anchors.fill: parent
                             text: parent.parent.badgeCount > 9 ? "9+" : parent.parent.badgeCount
                             font.pixelSize: 11
                             font.bold: true
                             color: Kirigami.Theme.textColor
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
                         }
                     }
 
@@ -419,7 +421,7 @@ PlasmoidItem {
                                     spacing: Kirigami.Units.smallSpacing * 1.5
 
                                     Kirigami.Icon {
-                                        source: root.notificationIconSource(model.applicationIconName, model.desktopEntry, model.iconName)
+                                        source: root.notificationIconSource(model.applicationIconName, model.iconName)
                                         Layout.preferredWidth: 18
                                         Layout.preferredHeight: 18
                                         Layout.alignment: Qt.AlignVCenter
